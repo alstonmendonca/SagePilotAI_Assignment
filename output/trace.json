@@ -1,0 +1,173 @@
+{
+  "trace": [
+    {
+      "time": "09:20",
+      "kind": "INPUT",
+      "order_id": null,
+      "detail": "Courier event E-51: TR-77 delayed, revised_eta=None"
+    },
+    {
+      "time": "09:20",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Opened case for SP-1042"
+    },
+    {
+      "time": "09:20",
+      "kind": "HANDOFF",
+      "order_id": "SP-1042",
+      "detail": "SP-1042 owned by support_lead (handoffs: 1)"
+    },
+    {
+      "time": "09:20",
+      "kind": "DECISION",
+      "order_id": "SP-1042",
+      "detail": "draft_and_request_eta (reason: Delayed with no revised ETA, so we do not invent a date)",
+      "prompt": "You supervise late-delivery cases for a retail brand.\nFacts:\n- order_id: SP-1042\n- courier status: delayed\n- revised ETA: None\n- case owner: support_lead\n- draft waiting for approval: False\n- minutes since last courier update: 0\n\nRules:\n- Never invent a delivery date. If the ETA is missing, say we are checking.\n- Every customer message needs the owner's approval before it is sent.\n- If the case is silent for 60+ minutes, remind the owner with the history.\n- If delivered, close the case and replace any unsent draft.\n\nReply as JSON: {\"action\": ..., \"message\": ..., \"reason\": ...}\n"
+    },
+    {
+      "time": "09:20",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Queued MSG-1 for approval by support_lead: \"Hi, your order SP-1042 is running late. We're checking with the courier and will update you within 2 hours.\""
+    },
+    {
+      "time": "09:20",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Task for support_lead: Get revised ETA from courier for TR-77"
+    },
+    {
+      "time": "09:20",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Reminder for support_lead scheduled at 10:20 if nothing changes"
+    },
+    {
+      "time": "09:21",
+      "kind": "INPUT",
+      "order_id": null,
+      "detail": "Courier event E-51: TR-77 delayed, revised_eta=None"
+    },
+    {
+      "time": "09:21",
+      "kind": "SKIP",
+      "order_id": null,
+      "detail": "Duplicate E-51 ignored, nothing re-sent"
+    },
+    {
+      "time": "10:20",
+      "kind": "CLOCK",
+      "order_id": null,
+      "detail": "Checking open cases at 10:20"
+    },
+    {
+      "time": "10:20",
+      "kind": "DECISION",
+      "order_id": "SP-1042",
+      "detail": "remind_owner (reason: No courier update for 60 minutes)",
+      "prompt": "You supervise late-delivery cases for a retail brand.\nFacts:\n- order_id: SP-1042\n- courier status: silent\n- revised ETA: None\n- case owner: support_lead\n- draft waiting for approval: True\n- minutes since last courier update: 60\n\nRules:\n- Never invent a delivery date. If the ETA is missing, say we are checking.\n- Every customer message needs the owner's approval before it is sent.\n- If the case is silent for 60+ minutes, remind the owner with the history.\n- If delivered, close the case and replace any unsent draft.\n\nReply as JSON: {\"action\": ..., \"message\": ..., \"reason\": ...}\n"
+    },
+    {
+      "time": "10:20",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Reminder to support_lead: SP-1042 still open, no courier update for 60 min. What has happened so far:"
+    },
+    {
+      "time": "10:20",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Reminder for support_lead scheduled at 11:20 if nothing changes"
+    },
+    {
+      "time": "11:00",
+      "kind": "INPUT",
+      "order_id": null,
+      "detail": "Courier event E-52: TR-77 delivered, revised_eta=None"
+    },
+    {
+      "time": "11:00",
+      "kind": "DECISION",
+      "order_id": "SP-1042",
+      "detail": "close (reason: Courier confirmed delivery)",
+      "prompt": "You supervise late-delivery cases for a retail brand.\nFacts:\n- order_id: SP-1042\n- courier status: delivered\n- revised ETA: None\n- case owner: support_lead\n- draft waiting for approval: True\n- minutes since last courier update: 0\n\nRules:\n- Never invent a delivery date. If the ETA is missing, say we are checking.\n- Every customer message needs the owner's approval before it is sent.\n- If the case is silent for 60+ minutes, remind the owner with the history.\n- If delivered, close the case and replace any unsent draft.\n\nReply as JSON: {\"action\": ..., \"message\": ..., \"reason\": ...}\n"
+    },
+    {
+      "time": "11:00",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Cancelled unsent MSG-1 (superseded by delivery)"
+    },
+    {
+      "time": "11:00",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Queued MSG-2 for approval by support_lead: \"Hi! Your order SP-1042 has been delivered. Thanks for your patience.\""
+    },
+    {
+      "time": "11:00",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Closed task: Get revised ETA from courier for TR-77"
+    },
+    {
+      "time": "11:00",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Cancelled reminder that was due at 11:20"
+    },
+    {
+      "time": "11:00",
+      "kind": "ACTION",
+      "order_id": "SP-1042",
+      "detail": "Closed case SP-1042"
+    },
+    {
+      "time": "11:20",
+      "kind": "CLOCK",
+      "order_id": null,
+      "detail": "Checking open cases at 11:20"
+    }
+  ],
+  "approval_queue": [
+    {
+      "id": "MSG-1",
+      "order_id": "SP-1042",
+      "text": "Hi, your order SP-1042 is running late. We're checking with the courier and will update you within 2 hours.",
+      "status": "cancelled",
+      "approver": "support_lead",
+      "created_at": "09:20"
+    },
+    {
+      "id": "MSG-2",
+      "order_id": "SP-1042",
+      "text": "Hi! Your order SP-1042 has been delivered. Thanks for your patience.",
+      "status": "pending_approval",
+      "approver": "support_lead",
+      "created_at": "11:00"
+    }
+  ],
+  "tasks": [
+    {
+      "order_id": "SP-1042",
+      "task": "Get revised ETA from courier for TR-77",
+      "owner": "support_lead",
+      "status": "done"
+    }
+  ],
+  "cases": {
+    "SP-1042": {
+      "order_id": "SP-1042",
+      "tracking_id": "TR-77",
+      "status": "closed",
+      "owner": "support_lead",
+      "handoffs": 1,
+      "last_update": "11:00",
+      "courier_status": "delivered",
+      "revised_eta": null,
+      "pending_draft_id": "MSG-2",
+      "reminder_at": null
+    }
+  }
+}
